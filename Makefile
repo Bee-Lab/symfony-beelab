@@ -53,7 +53,7 @@ cs: ## execute coding standard fix (requires php-cs-fixer locally installed)
 twigcs: ## execute twig coding standard fix
 	${EXEC} -e XDEBUG_MODE=off php bin/twig-cs-fixer lint templates --fix
 
-stan: ## execute static analysis (requires phpstan locally installed)
+stan: ## execute static analysis
 	${EXEC} -e XDEBUG_MODE=off php bin/phpstan analyse -v
 
 stylelint: ## execute style linting
@@ -63,13 +63,15 @@ eslint: ## execute js linting
 	${EXEC} php npm run eslint
 
 lint: ## lint all the things!
-	- make cs
-	- make stan
-	- make stylelint
-	- make eslint
-	- make console lint:twig templates
-	- make "console lint:yaml config --parse-tags"
-	- make twigcs
+	@fail=0; \
+	$(MAKE) cs || fail=1; \
+	$(MAKE) stan || fail=1; \
+	$(MAKE) stylelint || fail=1; \
+	$(MAKE) eslint || fail=1; \
+	$(MAKE) console lint:twig templates || fail=1; \
+	$(MAKE) console "lint:yaml config --parse-tags" || fail=1; \
+	$(MAKE) twigcs || fail=1; \
+	exit $$fail
 
 npm: ## install the frontend dependencies
 	${EXEC} php npm install

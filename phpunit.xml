@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- https://docs.phpunit.de/en/13.2/configuration.html -->
+<!-- https://docs.phpunit.de/en/13.5/configuration.html -->
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
     bootstrap="vendor/autoload.php"
     cacheDirectory="var/cache/"
     colors="true"
     displayDetailsOnTestsThatTriggerDeprecations="true"
+    failOnDeprecation="true"
 >
     <testsuites>
         <testsuite name="Project Test Suite">
@@ -17,16 +18,21 @@
     <php>
         <ini name="error_reporting" value="-1"/>
         <server name="APP_ENV" value="test" force="true"/>
-        <server name="APP_DEBUG" value="0" force="true"/>
+        <server name="APP_DEBUG" value="1" force="true"/>
         <server name="SHELL_VERBOSITY" value="-1"/>
+        <server name="DOCTRINE_DEPRECATIONS" value="trigger"/>
         <env name="KERNEL_CLASS" value="Infrastructure\Kernel"/>
-        <env name="SYMFONY_DEPRECATIONS_HELPER" value="max[self]=0"/>
     </php>
 
-    <source>
+    <source ignoreSuppressionOfDeprecations="true">
         <include>
             <directory>src</directory>
         </include>
+        <deprecationTrigger>
+            <function>trigger_deprecation</function>
+            <method>Doctrine\Deprecations\Deprecation::trigger</method>
+            <method>Doctrine\Deprecations\Deprecation::triggerIfCalledFromOutside</method>
+        </deprecationTrigger>
     </source>
 
     <extensions>

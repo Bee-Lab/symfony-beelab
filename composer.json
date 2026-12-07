@@ -14,16 +14,20 @@
         }
     ],
     "require": {
-        "php": "^8.4",
+        "php": "^8.5",
         "ext-ctype": "*",
         "ext-iconv": "*",
         "ext-intl": "*",
         "ext-mbstring": "*",
-        "symfony/flex": "^2.11"
+        "symfony/flex": "^2.12"
     },
     "flex-require": {
-        "doctrine/doctrine-bundle": "^3.2",
-        "doctrine/orm": "^3.6",
+        "doctrine/doctrine-bundle": "^3.4",
+        "doctrine/orm": "^3.8",
+        "garak/orm-criteria": "^0.9",
+        "knplabs/knp-paginator-bundle": "^6.11",
+        "pugx/bus-form-bundle": "^1.5",
+        "pugx/filter-bundle": "^1.7",
         "ramsey/uuid-doctrine": "^2.1",
         "symfony/asset": "^7.4",
         "symfony/console": "^7.4",
@@ -31,7 +35,7 @@
         "symfony/framework-bundle": "^7.4",
         "symfony/mailer": "^7.4",
         "symfony/messenger": "^7.4",
-        "symfony/monolog-bundle": "^4.0",
+        "symfony/monolog-bundle": "^4.1",
         "symfony/runtime": "^7.4",
         "symfony/security-bundle": "^7.4",
         "symfony/translation": "^7.4",
@@ -49,18 +53,21 @@
         "symfony/polyfill-intl-normalizer": "*",
         "symfony/polyfill-mbstring": "*",
         "symfony/polyfill-php83": "*",
-        "symfony/polyfill-php84": "*"
+        "symfony/polyfill-php84": "*",
+        "symfony/polyfill-php85": "*",
+        "symfony/polyfill-uuid": "*"
     },
     "flex-require-dev": {
         "beelab/test-bundle": "^7.2",
-        "dama/doctrine-test-bundle": "^8.6",
-        "deployer/deployer": "^8.0",
+        "dama/doctrine-test-bundle": "^8.7",
         "doctrine/doctrine-fixtures-bundle": "^4.3",
-        "phpunit/phpunit": "^13.1",
+        "garak/sf-dep": "^0.3",
+        "phpstan/phpstan-strict-rules": "^2.1",
+        "phpunit/phpunit": "^13.5",
         "symfony/debug-bundle": "^7.4",
         "symfony/phpunit-bridge": "^7.4",
         "symfony/profiler-pack": "^1.0",
-        "vincentlanglet/twig-cs-fixer": "^4.0"
+        "vincentlanglet/twig-cs-fixer": "^4.1"
     },
     "config": {
         "allow-plugins": {

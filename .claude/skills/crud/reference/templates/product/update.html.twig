@@ -1,0 +1,11 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Update Product - {{ parent() }}{% endblock %}
+
+{% block body %}
+    <h2>Update Product</h2>
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-success" type="submit" data-submit>update</button>
+    {{ form_end(form) }}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Product {{ product }} - {{ parent() }}{% endblock %}
+
+{% block body %}
+    <h2>Product</h2>
+    <table class="table table-hover">
+        <tbody>
+            <tr>
+                <th scope="row">Name</th>
+                <td>{{ product.name }}</td>
+            </tr>
+            <tr>
+                <th scope="row">Price</th>
+                <td>{{ product.price }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('product_list') }}" class="btn btn-primary">
+        <i class="fas fa-list"></i><span class="d-none d-md-inline"> back to</span> list
+    </a>
+
+    <a href="{{ path('product_update', {id: product.id}) }}" class="btn btn-light float-end">
+        <i class="fas fa-edit"></i> update
+    </a>
+{% endblock %}

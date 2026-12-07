@@ -1,0 +1,7 @@
+knp_paginator:
+    default_options:
+        sort_direction_name: ~
+        sort_field_name: ~
+        page_out_of_range: fix
+    template:
+        pagination: '_pagination.html.twig'
