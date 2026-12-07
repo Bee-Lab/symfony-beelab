@@ -3,15 +3,38 @@ services:
         autowire: true
         autoconfigure: true
 
+    _instanceof:
+        Garak\OrmCriteria\AbstractCriterion:
+            tags: ['garak.criterion']
+
+    Garak\OrmCriteria\Filterer:
+        bind:
+            $criteria: !tagged_iterator garak.criterion
+
     Infrastructure\:
         resource: '../src/Infrastructure'
-        exclude: '../src/Infrastructure/{Kernel.php,Security/User/User.php}'
+        exclude: '../src/Infrastructure/{Event,Kernel.php,Security/User/User.php}'
 
     Presentation\:
         resource: '../src/Presentation'
 
-    #Application\Handler\:
-    #    resource: '../src/Application/Handler'
-    #    exclude: '../src/Application/Handler/*/Abstract*'
-    #    tags: ['messenger.message_handler']
+    # registers the repository interfaces, so Symfony can alias each one
+    # to its single implementation in Infrastructure\Repository
+    Domain\Repository\:
+        resource: '../src/Domain/Repository'
 
+    Application\Bus\QueryBusInterface: '@Infrastructure\Bus\QueryBus'
+
+    Application\CommandHandler\:
+        autoconfigure: false
+        resource: '../src/Application/CommandHandler'
+        exclude: '../src/Application/CommandHandler/*/Abstract*'
+        tags:
+            - {name: 'messenger.message_handler', bus: 'command.bus'}
+
+    Application\QueryHandler\:
+        autoconfigure: false
+        resource: '../src/Application/QueryHandler'
+        exclude: '../src/Application/QueryHandler/*/Abstract*'
+        tags:
+            - {name: 'messenger.message_handler', bus: 'query.bus'}

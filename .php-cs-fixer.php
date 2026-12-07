@@ -14,11 +14,11 @@ return new PhpCsFixer\Config()
         '@PHP8x5Migration' => true,
         '@PHP8x5Migration:risky' => true,
         '@PHPUnit11x0Migration:risky' => true,
-        'declare_strict_types' => false,
+        'declare_strict_types' => ['strategy' => 'remove'],
         'native_function_invocation' => ['include' => ['@internal']],
         'method_chaining_indentation' => true,
         'fopen_flags' => ['b_mode' => true],
-        'php_unit_test_case_static_method_calls' => ['call_type' => 'self', 'methods' => ['once' => 'this']],
+        'php_unit_test_case_static_method_calls' => ['call_type' => 'self', 'target' => 'newest'],
         'trailing_comma_in_multiline' => ['elements' => ['arguments', 'arrays', 'match', 'parameters']],
     ])
     ->setFinder($finder)

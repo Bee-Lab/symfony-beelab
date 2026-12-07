@@ -1,0 +1,19 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Remove Product - {{ parent() }}{% endblock %}
+
+{% block body %}
+    <h2>Remove Product</h2>
+
+    <div class="alert alert-warning" role="alert">
+        <h4><i class="fa fa-exclamation-triangle"></i> Warning!</h4>
+        You're about to remove the product <strong>{{ product }}</strong>.
+        This action is irreversible.<br>
+        Confirm by pressing the following button.
+    </div>
+
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-danger" type="submit" data-submit>remove</button>
+    {{ form_end(form) }}
+{% endblock %}

@@ -1,5 +1,17 @@
 framework:
     messenger:
+        default_bus: command.bus
+
+        buses:
+            command.bus:
+                middleware:
+                    - 'Infrastructure\Middleware\EventMiddleware'
+                    - messenger.middleware.doctrine_transaction
+
+            query.bus:
+                middleware:
+                    - 'Infrastructure\Middleware\UnpackExceptionMiddleware'
+
         # Uncomment this (and the failed transport below) to send failed messages to this transport for later handling.
         # failure_transport: failed
 
